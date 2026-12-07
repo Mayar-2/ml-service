@@ -76,3 +76,32 @@ kubectl logs deployment/ml-service
 kubectl get services
 kubectl get endpoints ml-service
 ```
+
+## 11. Deployment Verification and Reliability Tests
+
+### Deployment Status
+- Desired replicas: 2
+- Available replicas: 2
+- Pod status: Running
+- Container restarts: 0
+
+### Health and Prediction Verification
+The following endpoints were tested successfully through Kubernetes Service using port forwarding:
+
+- GET /health: status ok, model_loaded true.
+- GET /metrics: returned the request counter.
+- POST /predict: successfully returned prediction 2.
+
+### Pod Failure Recovery
+One application Pod was manually deleted to simulate a failure.
+Kubernetes automatically created a replacement Pod.
+The Deployment returned to 2/2 available replicas.
+
+### Rollback Verification
+The Deployment rollout history was inspected.
+A test update was performed, followed by:
+
+kubectl rollout undo deployment/ml-service
+
+The rollback completed successfully.
+The Deployment returned to 2/2 available replicas.
