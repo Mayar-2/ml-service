@@ -2,3 +2,11 @@
 __pycache__
 *.pyc
 .pytest_cache
+# MLflow local tracking data
+mlflow.db
+mlruns/
+mlartifacts/
+artifacts/
+
+# Python test/cache files
+.pytest_cache/
