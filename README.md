@@ -187,3 +187,211 @@ SQLite provides simple local experiment tracking. The fixed test split makes com
 
 ## Part C – Kubernetes (minikube), GitOps, runbook and cost
 _To be written by Person C._
+
+## Part C – Kubernetes (Minikube), GitOps, Runbook and Cost
+
+### Kubernetes Architecture
+
+The application is deployed locally using Kubernetes through Minikube.
+
+The deployment consists of:
+
+- A Kubernetes Deployment named `ml-service`.
+- Two application replicas for availability.
+- A Kubernetes ClusterIP Service exposing port 8000.
+- Container images published to GitHub Container Registry (GHCR).
+
+The application architecture is:
+
+```text
+                  GitHub Repository
+                         |
+                    GitHub Actions
+                         |
+                 Tests + Security Scan
+                         |
+                    Docker Build
+                         |
+                   GitHub GHCR
+                         |
+                    Kubernetes
+                         |
+                 Deployment (2 Pods)
+                         |
+                  ClusterIP Service
+                         |
+                 FastAPI Application
+                   /health
+                   /predict
+                   /metrics
+```
+
+### Deployment Configuration
+
+The Kubernetes configuration is stored in the `k8s/` directory.
+
+Files:
+
+- `k8s/deployment.yaml`
+- `k8s/service.yaml`
+
+The Deployment configuration includes:
+
+| Setting | Value |
+|---|---|
+| Deployment name | ml-service |
+| Replicas | 2 |
+| Container port | 8000 |
+| CPU request | 100m |
+| CPU limit | 500m |
+| Memory request | 128Mi |
+| Memory limit | 512Mi |
+| Readiness probe | /health |
+| Liveness probe | /health |
+
+The application uses readiness and liveness probes to monitor container health and availability.
+
+### Kubernetes Service
+
+The application is exposed internally through a ClusterIP Service.
+
+| Setting | Value |
+|---|---|
+| Service name | ml-service |
+| Service type | ClusterIP |
+| Service port | 8000 |
+| Target port | 8000 |
+
+The Service selects application Pods using the label `app: ml-service`.
+
+### Deploying the Application
+
+Start Minikube:
+
+```bash
+minikube start
+```
+
+Apply the Kubernetes manifests:
+
+```bash
+kubectl apply -f k8s/
+```
+
+Check deployment status:
+
+```bash
+kubectl get deployments
+kubectl get pods
+kubectl get services
+```
+
+### Container Image Management
+
+Docker images are built through GitHub Actions and published to GitHub Container Registry.
+
+The Kubernetes Deployment references a versioned GHCR image using its Git commit SHA.
+
+To update the application image:
+
+```bash
+kubectl set image deployment/ml-service \
+  ml-service=ghcr.io/mayar-2/ml-service:IMAGE_TAG
+```
+
+Check rollout progress:
+
+```bash
+kubectl rollout status deployment/ml-service
+```
+
+### Reliability and Recovery
+
+Kubernetes maintains the desired number of application replicas.
+
+If an application Pod fails or is deleted, the Deployment controller creates a replacement Pod.
+
+The project was tested by manually deleting an application Pod. Kubernetes successfully created a replacement and restored the Deployment to two available replicas.
+
+### Rollback Strategy
+
+Kubernetes rollout history can be inspected using:
+
+```bash
+kubectl rollout history deployment/ml-service
+```
+
+To return to the previous Deployment revision:
+
+```bash
+kubectl rollout undo deployment/ml-service
+```
+
+The rollback procedure was tested successfully, and the Deployment returned to two available replicas.
+
+### Application Verification
+
+The application was tested through Kubernetes port forwarding:
+
+```bash
+kubectl port-forward service/ml-service 8080:8000
+```
+
+The following endpoints were verified:
+
+| Endpoint | Method | Expected Result |
+|---|---|---|
+| `/health` | GET | status: ok, model_loaded: true |
+| `/predict` | POST | Returns a prediction |
+| `/metrics` | GET | Returns the prediction request counter |
+
+The final deployment using the GHCR image was successfully tested.
+
+### GitOps-Style Deployment Workflow
+
+The project uses version-controlled Kubernetes manifests stored in GitHub.
+
+The deployment workflow is:
+
+1. Update the application or container image.
+2. Commit and push the changes to GitHub.
+3. GitHub Actions runs automated tests and security scanning.
+4. A Docker image is built and published to GHCR on pushes to `main`.
+5. The Kubernetes manifest references the selected image version.
+6. Apply the updated manifest to Minikube.
+7. Verify the rollout and application health.
+
+Deployment updates are applied using `kubectl`; a fully automated GitOps controller is not configured.
+
+### Cost Estimation
+
+The mandatory project deployment uses Minikube locally.
+
+| Component | Cost |
+|---|---:|
+| Minikube | $0 |
+| Kubernetes | $0 |
+| FastAPI | $0 |
+| Docker | $0 |
+| Local development | No additional cloud hosting cost |
+
+Hardware and electricity costs are excluded.
+
+For an optional cloud deployment, Azure Container Apps could be considered.
+
+Potential cloud costs include:
+
+- CPU and memory consumption.
+- Container Registry storage.
+- Network data transfer.
+- Logging and monitoring.
+- Persistent storage, if required.
+
+Actual cloud prices depend on the selected region, resource allocation, workload, and uptime.
+
+### Conclusion
+
+The project successfully integrates machine learning model training and tracking, production model promotion, API serving, containerization, continuous integration, and Kubernetes deployment.
+
+The application was deployed using two Kubernetes replicas, and health checks, prediction requests, metrics, Pod recovery, and rollback procedures were verified.
+
