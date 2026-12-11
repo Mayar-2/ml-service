@@ -185,9 +185,6 @@ Images are pushed to GitHub Container Registry only on pushes to `main`, tagged 
 
 SQLite provides simple local experiment tracking. The fixed test split makes comparisons reproducible, while the strict accuracy-improvement rule prevents a candidate with an equal or worse score from replacing Production.
 
-## Part C – Kubernetes (minikube), GitOps, runbook and cost
-_To be written by Person C._
-
 ## Part C – Kubernetes (Minikube), GitOps, Runbook and Cost
 
 ### Kubernetes Architecture
