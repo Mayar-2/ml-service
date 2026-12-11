@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: ml-service
-          image: ghcr.io/mayar-2/ml-service:b8bbd09faee97786bf7eed00a15c2c36bc33e39b
+          image: ghcr.io/mayar-2/ml-service:151574f7f6dad37ad6cbf27528caeaded9b130a5
           imagePullPolicy: IfNotPresent
 
           ports:
