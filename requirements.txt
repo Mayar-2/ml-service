@@ -4,5 +4,3 @@ pydantic
 scikit-learn
 joblib
 numpy
-pytest
-httpx
