@@ -392,3 +392,185 @@ The project successfully integrates machine learning model training and tracking
 
 The application was deployed using two Kubernetes replicas, and health checks, prediction requests, metrics, Pod recovery, and rollback procedures were verified.
 
+
+---
+
+## Part 2 - LLM-Powered Iris Classification Agent
+
+### Overview
+
+The AI agent extends the existing Part 1 machine
+learning service with a natural-language interface.
+
+It uses a locally hosted LLM to understand user
+requests, determine whether classification is needed,
+and call the existing prediction API through tool calling.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> A[Agent API]
+    A --> G[LLM Gateway]
+    G --> L[Ollama - Qwen2.5 3B]
+    L --> G
+    G --> A
+    A --> T[Classify Iris Tool]
+    T --> M[Part 1 ML Prediction API]
+    M --> T
+    T --> A
+    A --> G
+    A --> R[Final Response]
+    G --> P[LLM Metrics]
+```
+
+### Main Features
+
+- Local LLM inference using Ollama.
+- OpenAI-compatible LLM gateway.
+- English and Arabic request handling.
+- LLM-based tool selection.
+- Integration with the existing ML prediction API.
+- Pydantic input and output validation.
+- Missing measurement handling.
+- HTTP error and timeout handling.
+- Docker containerization and health checks.
+- LLM latency and token monitoring.
+- Automated and end-to-end testing.
+
+### Model Selection
+
+Two local LLMs were evaluated:
+
+| Metric | Qwen3 4B | Qwen2.5 3B |
+|---|---:|---:|
+| Average latency | 7.752 s | 1.982 s |
+| Median latency | 4.501 s | 1.442 s |
+| Manual quality score | 23/25 | 23/25 |
+| Arabic quality score | 9/10 | 8/10 |
+| Agent tests passed | 6/6 | 6/6 |
+
+Qwen2.5 3B was selected because it achieved
+the same overall quality score and agent test
+success rate with approximately 74.4% lower
+average latency in the recorded benchmark.
+
+See [Model Selection Report](docs/MODEL_SELECTION.md).
+
+### Run with Docker Compose
+
+Create the local environment configuration if needed:
+
+```bash
+cp -n llm/.env.example llm/.env
+```
+
+CPU deployment (provided configuration, not yet
+verified through live deployment testing):
+
+```bash
+docker compose \
+  --env-file llm/.env \
+  -f llm/docker-compose.yml \
+  -f llm/docker-compose.agent.yml \
+  up -d --build
+```
+
+Verified deployment configuration for a supported
+NVIDIA GPU environment:
+
+```bash
+docker compose \
+  --env-file llm/.env \
+  -f llm/docker-compose.yml \
+  -f llm/docker-compose.gpu.yml \
+  -f llm/docker-compose.agent.yml \
+  up -d --build
+```
+
+### Agent API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Agent health check |
+| POST | /agent | Process natural-language requests |
+
+Health check:
+
+```bash
+curl http://127.0.0.1:8003/health
+```
+
+Classification request:
+
+```bash
+curl -X POST http://127.0.0.1:8003/agent \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Classify an iris flower with measurements 5.1, 3.5, 1.4, 0.2"}'
+```
+
+The classification is produced by the existing
+Part 1 ML model, not by the LLM itself.
+
+### Testing
+
+Install development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+pip install -r agent/requirements.txt
+```
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+Run live Docker integration tests:
+
+```bash
+AGENT_URL=http://127.0.0.1:8003/agent \
+python scripts/test_agent_live.py
+```
+
+Recorded results:
+
+- Automated tests: 57 passed.
+- Live Docker integration tests: 6/6 passed.
+- Live test success rate: 100%.
+
+### Monitoring
+
+LLM gateway metrics are available at:
+
+```bash
+curl http://127.0.0.1:8001/metrics
+```
+
+### Cost and Data Residency
+
+The LLM runs locally without a paid external
+inference API.
+
+External inference API cost is $0 per request,
+excluding hardware and electricity costs.
+
+### Limitations
+
+- Classification is limited to the three Iris species.
+- The agent requires four numerical measurements.
+- The agent supports one tool call per request.
+- Performance depends on available hardware.
+- The evaluation covers a limited set of test cases.
+
+### Reproducibility and Evidence
+
+- [Model selection](docs/MODEL_SELECTION.md)
+- [Benchmark results](results/llm_benchmark.json)
+- [Quality report](results/llm_quality_report.html)
+- [Automated tests](results/pytest_results.txt)
+- [Docker integration tests](results/docker_agent_tests.txt)
+- [Docker services](results/docker_services.txt)
+- [LLM metrics](results/llm_metrics.txt)
+

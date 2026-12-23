@@ -10,3 +10,12 @@ artifacts/
 
 # Python test/cache files
 .pytest_cache/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Local model caches
+.ollama/
+.cache/

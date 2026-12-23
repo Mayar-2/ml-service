@@ -1,0 +1,39 @@
+# TYPE llm_requests_total counter
+llm_requests_total{model="qwen2.5:3b",status="ok"} 38.0
+llm_requests_total{model="qwen3:4b-instruct",status="ok"} 28.0
+# TYPE llm_prompt_tokens_total counter
+llm_prompt_tokens_total{model="qwen2.5:3b"} 11583.0
+llm_prompt_tokens_total{model="qwen3:4b-instruct"} 7570.0
+# TYPE llm_generation_tokens_total counter
+llm_generation_tokens_total{model="qwen2.5:3b"} 2194.0
+llm_generation_tokens_total{model="qwen3:4b-instruct"} 1850.0
+# TYPE llm_request_latency_seconds histogram
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="0.05"} 0
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="0.1"} 0
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="0.25"} 0
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="0.5"} 3
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="1"} 27
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="2.5"} 34
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="5"} 36
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="10"} 37
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="30"} 38
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="60"} 38
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="120"} 38
+llm_request_latency_seconds_bucket{model="qwen2.5:3b",le="+Inf"} 38
+llm_request_latency_seconds_sum{model="qwen2.5:3b"} 51.49440350797522
+llm_request_latency_seconds_count{model="qwen2.5:3b"} 38
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="0.05"} 0
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="0.1"} 0
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="0.25"} 0
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="0.5"} 0
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="1"} 5
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="2.5"} 11
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="5"} 23
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="10"} 25
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="30"} 27
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="60"} 28
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="120"} 28
+llm_request_latency_seconds_bucket{model="qwen3:4b-instruct",le="+Inf"} 28
+llm_request_latency_seconds_sum{model="qwen3:4b-instruct"} 143.12984182498622
+llm_request_latency_seconds_count{model="qwen3:4b-instruct"} 28
+# TYPE llm_time_to_first_token_seconds histogram

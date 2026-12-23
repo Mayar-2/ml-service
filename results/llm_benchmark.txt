@@ -1,0 +1,159 @@
+
+============================================================
+MODEL: qwen3:4b-instruct
+============================================================
+Warming up model...
+
+Category: English Quality
+Question: What is machine learning? Answer in two sentences.
+Answer: Machine learning is a branch of artificial intelligence that enables computers to learn from data and improve their performance on a task without being explicitly programmed. It involves algorithms that identify patterns in data and use those patterns to make predictions or decisions.
+Latency: 2.744 seconds
+Total tokens: 64
+
+Category: Technical Knowledge
+Question: Name the four numerical features in the Iris dataset.
+Answer: The Iris dataset contains four numerical features, which are:
+
+1. Sepal Length (in centimeters)  
+2. Sepal Width (in centimeters)  
+3. Petal Length (in centimeters)  
+4. Petal Width (in centimeters)
+
+These measurements are taken from iris flowers and are used to classify the species of the iris based on these features.
+Latency: 4.501 seconds
+Total tokens: 95
+
+Category: Reasoning
+Question: What is the difference between classification and regression? Give one example of each.
+Answer: The difference between **classification** and **regression** lies in the type of output or prediction they aim to make:
+
+---
+
+### 🔹 Classification  
+- **Purpose**: To predict **categorical** labels or classes.  
+- **Output**: A discrete category or class (e.g., "yes" or "no", "cat" or "dog", "spam" or "not spam").  
+- **Example**:  
+  **Email spam detection**  
+  A model classifies an email as either **"spam"** or **"not spam"**.  
+  → Output: One of two categories.
+
+---
+
+### 🔹 Regression  
+- **Purpose**: To predict **continuous numerical values**.  
+- **Output**: A real number (e.g., price, temperature, sales volume).  
+- **Example**:  
+  **House price prediction**  
+  A model predicts the **price of a house** based on features like size, location, number of bedrooms, etc.  
+  → Output: A specific number (e.g., $500,000).
+
+---
+
+### Summary Table:
+
+| Feature           | Classification                     | Regression                          |
+|------------------|-----------------------------------|------------------------------------|
+| Output Type      | Categorical (labels)
+Latency: 14.552 seconds
+Total tokens: 279
+
+Category: Arabic Ability
+Question: اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.
+Answer: التعلم الآلي هو فرع من فروع الذكاء الاصطناعي يُستخدم لتدريب الأنظمة على تعلم كيفية اتخاذ قرارات أو توقع نتائج من خلال تحليل بيانات.  
+يُمكن أن يتعلم النظام من خلال تكرار التجارب وتحسين أداءه مع الوقت دون أن يُبرمج بشكل مباشر.
+Latency: 4.421 seconds
+Total tokens: 108
+
+Category: Arabic Technical Knowledge
+Question: ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.
+Answer: الفرق بين التصنيف والانحدار في التعلم الآلي يكمن في نوع الناتج الذي يُتوقع من النموذج أن يُنتج:
+
+- **التصنيف (Classification)**:  
+هو نوع من مهام التعلم الآلي يُستخدم لتحديد إلى أي فئة أو فئة محددة ينتمي العينة المدخلة.  
+مثلاً: تحديد ما إذا كان بريد إلكتروني يحتوي على إعلان خبيث (نعم/لا)، أو ما إذا كان صورة تُظهر طعامًا (مثلاً: بيتا أو لا).  
+الناتج في التصنيف يكون **مُصنفًا** (مثلاً: "مُرَجَّع"، "مُنْتَهَي"، "مُرَجَّع"، "مُنْتَهَي")، ويُعبر عنه بقيم منفصلة أو مُحددة مسبقًا.
+
+- **الانحدار (Regression)**:  
+هو نوع من مهام التعلم الآلي يُستخدم لتنبؤ قيمة عددية مستمرة
+Latency: 12.542 seconds
+Total tokens: 289
+
+============================================================
+MODEL: qwen2.5:3b
+============================================================
+Warming up model...
+
+Category: English Quality
+Question: What is machine learning? Answer in two sentences.
+Answer: Machine learning is a subset of artificial intelligence that enables systems to improve their performance with experience, learning from data to make predictions or decisions without being explicitly programmed. It involves algorithms that can automatically improve from data and can be used for a variety of tasks such as classification, regression, clustering, and more.
+Latency: 0.825 seconds
+Total tokens: 100
+
+Category: Technical Knowledge
+Question: Name the four numerical features in the Iris dataset.
+Answer: The Iris dataset contains four numerical features for each observation. These features are:
+
+1. **Sepal length**: The length of the sepal in centimeters.
+2. **Sepal width**: The width of the sepal in centimeters.
+3. **Petal length**: The length of the petal in centimeters.
+4. **Petal width**: The width of the petal in centimeters.
+
+These features are used to classify Iris flowers into their three species: Iris setosa, Iris versicolor, and Iris virginica.
+Latency: 1.442 seconds
+Total tokens: 149
+
+Category: Reasoning
+Question: What is the difference between classification and regression? Give one example of each.
+Answer: Classification and regression are both types of supervised learning techniques used in machine learning, but they differ in the type of output they produce and the nature of the problem they solve.
+
+### Classification
+Classification is a supervised learning technique where the output variable is a category, or a class. In other words, the output is a discrete value. The goal is to predict which class a new observation belongs to. Classification is often used when you want to categorize data into predefined classes.
+
+**Example:**
+- **Example:** Predicting whether an email is spam (spam) or not spam (not spam). Here, the output is either "spam" or "not spam," which are two distinct categories.
+
+### Regression
+Regression, on the other hand, is a supervised learning technique where the output variable is a real value, a continuous variable. The goal is to predict a value within a continuous range. Regression is used when you want to predict a quantity or a value that can vary within a range.
+
+**Example:**
+- **Example:** Predicting the price of a house based on features such as the number of rooms, location, and square footage. The output is a continuous value, such as $200,000, $350,000
+Latency: 3.357 seconds
+Total tokens: 300
+
+Category: Arabic Ability
+Question: اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.
+Answer: التعلم الآلي هو مفهوم يشمل مجموعة من التقنيات التي تمكن الأنظمة من تعلم الأفكار والأنماط من البيانات، وتحسين أدائها تدريجياً من خلال تجربتها وتجاهل الأخطاء، دون الحاجة إلى تعديلات مسبقة من قبل البشر.
+Latency: 0.968 seconds
+Total tokens: 121
+
+Category: Arabic Technical Knowledge
+Question: ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.
+Answer: في التعلم الآلي، يُستخدم التصنيف والانحدار كأساليب مختلفة لحل مشاكل معينة. إليك الفرق بينهما:
+
+1. التصنيف: هو عملية تحويل البيانات إلى تصنيفات أو مجموعات. يتم استخدام التصنيف عندما نريد تقسيم مجموعة من البيانات إلى فئات أو تصنيفات. على سبيل المثال، يمكن استخدام التصنيف لتحديد ما إذا كان نص معين ينتمي إلى فئة معينة أم لا، أو ما إذا كان صورة معينة تظهر شخصًا أم لا.
+
+2. الانحدار: هو عملية تحويل البيانات إلى توقعات أو قيم. يتم استخدام الانحدار عندما نريد التنبؤ بقيمة معينة بناءً على مجموعة من العوامل أو المتغيرات. على سبيل المثال، يمكن استخدام الانحدار لتحديد سعر منزل معين بناءً على موقعه، مساحته، عمره، وغيرها من العوامل.
+
+في الختام، التصنيف يهدف إلى تقسيم البيانات إلى فئات، بينما الانحدار يهدف إلى التنبؤ بقيمة معينة بناءً على مجموعة من
+Latency: 3.318 seconds
+Total tokens: 310
+
+============================================================
+FINAL BENCHMARK SUMMARY
+============================================================
+{
+  "model": "qwen3:4b-instruct",
+  "questions": 5,
+  "average_latency_seconds": 7.752,
+  "median_latency_seconds": 4.501,
+  "average_total_tokens": 167
+}
+{
+  "model": "qwen2.5:3b",
+  "questions": 5,
+  "average_latency_seconds": 1.982,
+  "median_latency_seconds": 1.442,
+  "average_total_tokens": 196
+}
+
+Results saved to: results/llm_benchmark.json
