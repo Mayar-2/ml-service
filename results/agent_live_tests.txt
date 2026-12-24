@@ -1,0 +1,70 @@
+
+============================================================
+Test: Setosa Classification
+Answer: The flower is classified as **Iris Setosa**.
+
+This species is known for its small, delicate petals and is one of the three main types of iris flowers in the Iris dataset.
+Tool used: True
+Prediction: 0
+Species: Iris Setosa
+Latency: 5.84 seconds
+Status: PASS
+
+============================================================
+Test: Versicolor Classification
+Answer: The flower is classified as **Iris Versicolor**.
+Tool used: True
+Prediction: 1
+Species: Iris Versicolor
+Latency: 3.72 seconds
+Status: PASS
+
+============================================================
+Test: Virginica Classification
+Answer: The flower is classified as **Iris Virginica**.
+Tool used: True
+Prediction: 2
+Species: Iris Virginica
+Latency: 3.00 seconds
+Status: PASS
+
+============================================================
+Test: Arabic Classification
+Answer: الزهرة التي قياساتها 5.1 سم (الطول)، 3.5 سم (العرض)، 1.4 سم (طول القاعدة)، و0.2 سم (العرض) تصنف كـ **Iris Setosa**.
+Tool used: True
+Prediction: 0
+Species: Iris Setosa
+Latency: 4.85 seconds
+Status: PASS
+
+============================================================
+Test: Missing Features
+Answer: I need both sepal length, sepal width, petal length, and petal width to classify the Iris flower. You provided only two measurements (5.1 and 3.5). Please provide all four measurements in the correct order: sepal length, sepal width, petal length, petal width.
+Tool used: False
+Prediction: None
+Species: None
+Latency: 3.91 seconds
+Status: PASS
+
+============================================================
+Test: General Question
+Answer: The Iris dataset is a classic dataset in machine learning and statistics, first introduced by Ronald Fisher in 1936. It contains measurements of 150 iris flowers, divided into three species: Setosa, Versicolor, and Virginica.
+
+Each flower has four measurable features:
+- Sepal length (in centimeters)
+- Sepal width (in centimeters)
+- Petal length (in centimeters)
+- Petal width (in centimeters)
+
+The dataset is widely used for teaching and demonstrating classification algorithms, as it is simple, well-structured, and has a clear distinction between the species based on these features.
+
+It is often used to illustrate how machine learning models can classify flowers based on their physical measurements.
+Tool used: False
+Prediction: None
+Species: None
+Latency: 8.06 seconds
+Status: PASS
+
+============================================================
+Passed: 6/6
+Success rate: 100.00%

@@ -1,0 +1,36 @@
+
+services:
+
+  ml-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: iris-ml-service:part2
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    build:
+      context: ..
+      dockerfile: agent/Dockerfile
+    image: iris-agent:1.0
+    environment:
+      LLM_URL: http://llm-gateway:8001
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+      ML_API_URL: http://ml-service:8000
+    ports:
+      - "127.0.0.1:8003:8002"
+    depends_on:
+      llm-gateway:
+        condition: service_started
+      ml-service:
+        condition: service_healthy
+    restart: unless-stopped

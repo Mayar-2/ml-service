@@ -1,0 +1,58 @@
+
+============================================================
+Test: Setosa Classification
+Answer: The classified Iris flower with the measurements 5.1 cm (sepal length), 3.5 cm (sepal width), 1.4 cm (petal length), and 0.2 cm (petal width) is identified as an Iris Setosa.
+Tool used: True
+Prediction: 0
+Species: Iris Setosa
+Latency: 1.96 seconds
+Status: PASS
+
+============================================================
+Test: Versicolor Classification
+Answer: The classified Iris flower with the measurements 7.0 cm (Sepal length), 3.2 cm (Sepal width), 4.7 cm (Petal length), and 1.4 cm (Petal width) is identified as an Iris Versicolor.
+Tool used: True
+Prediction: 1
+Species: Iris Versicolor
+Latency: 1.43 seconds
+Status: PASS
+
+============================================================
+Test: Virginica Classification
+Answer: The classified Iris flower with the given measurements (6.3 cm, 3.3 cm, 6.0 cm, 2.5 cm) is an Iris Virginica.
+Tool used: True
+Prediction: 2
+Species: Iris Virginica
+Latency: 1.14 seconds
+Status: PASS
+
+============================================================
+Test: Arabic Classification
+Answer: تم تصنيف زهرة السوسن بنجاح. هي من فصيلة Iris Setosa.
+Tool used: True
+Prediction: 0
+Species: Iris Setosa
+Latency: 0.94 seconds
+Status: PASS
+
+============================================================
+Test: Missing Features
+Answer: To classify the Iris flower, I need the remaining two measurements: petal length and petal width. Could you please provide these values? Please ensure they are in centimeters.
+Tool used: False
+Prediction: None
+Species: None
+Latency: 0.54 seconds
+Status: PASS
+
+============================================================
+Test: General Question
+Answer: The Iris dataset is a well-known dataset in the field of machine learning and statistics. It consists of 150 samples from three species of Iris flowers (Iris setosa, Iris versicolor, and Iris virginica). The dataset contains four features or measurements for each sample: sepal length, sepal width, petal length, and petal width, all measured in centimeters. Each sample belongs to one of the three species.
+Tool used: False
+Prediction: None
+Species: None
+Latency: 1.27 seconds
+Status: PASS
+
+============================================================
+Passed: 6/6
+Success rate: 100.00%

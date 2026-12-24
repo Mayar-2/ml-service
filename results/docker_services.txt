@@ -1,0 +1,6 @@
+NAME                IMAGE                   COMMAND                  SERVICE       CREATED             STATUS                     PORTS
+llm-agent-1         iris-agent:1.0          "uvicorn agent.api:a…"   agent         3 minutes ago       Up 2 minutes (healthy)     127.0.0.1:8003->8002/tcp
+llm-llm-gateway-1   python:3.12-slim        "python /app/gateway…"   llm-gateway   24 hours ago        Up 24 hours                0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+llm-ml-service-1    iris-ml-service:part2   "uvicorn app.main:ap…"   ml-service    3 minutes ago       Up 3 minutes (healthy)     8000/tcp
+llm-model-pull-1    ollama/ollama:0.40.21   "ollama pull qwen2.5…"   model-pull    About an hour ago   Exited (0) 3 minutes ago   
+llm-ollama-1        ollama/ollama:0.40.21   "/bin/ollama serve"      ollama        24 hours ago        Up 24 hours (healthy)      11434/tcp
