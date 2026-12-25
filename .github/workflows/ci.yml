@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -48,12 +48,9 @@ jobs:
 
       - name: Audit dependencies
         run: |
-         pip-audit -r requirements.txt
-         pip-audit -r agent/requirements.txt
-
-         # Temporary exception: no patched Pillow release available.
-         # Remove once a security fix is released.
-         pip-audit -r requirements-dev.txt --ignore-vuln CVE-2026-137940
+          pip-audit -r requirements.txt
+          pip-audit -r agent/requirements.txt
+          pip-audit -r requirements-dev.txt --ignore-vuln CVE-2026-137940
 
   build:
     name: Build and push Docker image
