@@ -1,130 +1,159 @@
 {
+  "benchmark_version": "2.1",
+  "max_tokens": 768,
+  "thinking_control": "Not explicitly disabled or verified",
   "summary": [
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "questions": 5,
-      "average_latency_seconds": 7.752,
-      "median_latency_seconds": 4.501,
-      "average_total_tokens": 167
+      "successful_responses": 3,
+      "empty_responses": 2,
+      "response_success_rate": 60.0,
+      "average_latency_seconds": 107.653,
+      "median_latency_seconds": 106.013,
+      "average_total_tokens": 654.6
     },
     {
       "model": "qwen2.5:3b",
       "questions": 5,
-      "average_latency_seconds": 1.982,
-      "median_latency_seconds": 1.442,
-      "average_total_tokens": 196
+      "successful_responses": 5,
+      "empty_responses": 0,
+      "response_success_rate": 100.0,
+      "average_latency_seconds": 16.063,
+      "median_latency_seconds": 12.827,
+      "average_total_tokens": 194.6
     }
   ],
   "detailed_results": [
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "id": 1,
       "category": "English Quality",
       "prompt": "What is machine learning? Answer in two sentences.",
-      "answer": "Machine learning is a branch of artificial intelligence that enables computers to learn from data and improve their performance on a task without being explicitly programmed. It involves algorithms that identify patterns in data and use those patterns to make predictions or decisions.",
-      "latency_seconds": 2.744,
-      "prompt_tokens": 18,
-      "completion_tokens": 46,
-      "total_tokens": 64
+      "answer": "Machine learning is a subset of artificial intelligence that enables systems to automatically learn patterns and make decisions from data without being explicitly programmed. It improves its performance and accuracy through experience by analyzing large datasets and identifying underlying structures.",
+      "latency_seconds": 21.702,
+      "prompt_tokens": 20,
+      "completion_tokens": 247,
+      "total_tokens": 267,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "id": 2,
       "category": "Technical Knowledge",
       "prompt": "Name the four numerical features in the Iris dataset.",
-      "answer": "The Iris dataset contains four numerical features, which are:\n\n1. Sepal Length (in centimeters)  \n2. Sepal Width (in centimeters)  \n3. Petal Length (in centimeters)  \n4. Petal Width (in centimeters)\n\nThese measurements are taken from iris flowers and are used to classify the species of the iris based on these features.",
-      "latency_seconds": 4.501,
-      "prompt_tokens": 18,
-      "completion_tokens": 77,
-      "total_tokens": 95
+      "answer": "The **Iris dataset** (a classic dataset in machine learning) contains **four numerical features** that describe the physical characteristics of iris flowers. These features are:\n\n1. **Sepal Length** (in cm)  \n2. **Sepal Width** (in cm)  \n3. **Petal Length** (in cm)  \n4. **Petal Width** (in cm)  \n\n### Key Details:\n- **Units**: All measurements are in **centimeters (cm)**.\n- **Target Variable**: The dataset also includes a **categorical target variable** (species: *Setosa*, *Versicolor*, *Virginica*), but this is **not numerical**.\n- **Why these four?** These features were measured from 150 iris specimens (50 per species) and are used to classify the species using algorithms like k-NN, SVM, or decision trees.\n\nThis dataset is widely used for introductory machine learning tasks due to its simplicity and small size. If you're working with it, remember to exclude the species column when focusing *only* on numerical features! 🌸",
+      "latency_seconds": 87.409,
+      "prompt_tokens": 20,
+      "completion_tokens": 593,
+      "total_tokens": 613,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "id": 3,
       "category": "Reasoning",
       "prompt": "What is the difference between classification and regression? Give one example of each.",
-      "answer": "The difference between **classification** and **regression** lies in the type of output or prediction they aim to make:\n\n---\n\n### 🔹 Classification  \n- **Purpose**: To predict **categorical** labels or classes.  \n- **Output**: A discrete category or class (e.g., \"yes\" or \"no\", \"cat\" or \"dog\", \"spam\" or \"not spam\").  \n- **Example**:  \n  **Email spam detection**  \n  A model classifies an email as either **\"spam\"** or **\"not spam\"**.  \n  → Output: One of two categories.\n\n---\n\n### 🔹 Regression  \n- **Purpose**: To predict **continuous numerical values**.  \n- **Output**: A real number (e.g., price, temperature, sales volume).  \n- **Example**:  \n  **House price prediction**  \n  A model predicts the **price of a house** based on features like size, location, number of bedrooms, etc.  \n  → Output: A specific number (e.g., $500,000).\n\n---\n\n### Summary Table:\n\n| Feature           | Classification                     | Regression                          |\n|------------------|-----------------------------------|------------------------------------|\n| Output Type      | Categorical (labels)",
-      "latency_seconds": 14.552,
-      "prompt_tokens": 23,
-      "completion_tokens": 256,
-      "total_tokens": 279
+      "answer": "The difference between **classification** and **regression** lies in the **type of output** they predict in supervised machine learning:\n\n| **Feature**         | **Classification**                                      | **Regression**                                          |\n|----------------------|----------------------------------------------------------|----------------------------------------------------------|\n| **Output Type**      | Discrete categories (labels)                             | Continuous numerical values                              |\n| **Goal**             | Predict *which class* an input belongs to                 | Predict *a numerical value* for an input                  |\n| **Example Output**   | \"Spam\" or \"Not spam\", \"Yes\"/\"No\", \"Red\"/\"Blue\"           | $500,000, 25.5°C, 120 kg |\n| **Key Distinction**  | **Categorical** (e.g., classes, groups)                   | **Numerical** (e.g., measurements, quantities)            |\n\n### One Example of Each:\n1. **Classification**:  \n   **Problem**: Email spam detection.  \n   **Output**: Binary labels (`Spam` or `Not Spam`).  \n   *Why it's classification*: The model predicts a **discrete category** (spam vs. non-spam).\n\n2. **Regression**:  \n   **Problem**: Predicting house prices.  \n   **Output**: A continuous numerical value (e.g., `$550,000`).  \n   *Why it's regression*: The model predicts a **real-number price** (not categories).\n\n### Why This Matters:\n- **Classification** uses algorithms like **SVM**, **Decision Trees**, or **Neural Networks** (with softmax activation).  \n- **Regression",
+      "latency_seconds": 207.806,
+      "prompt_tokens": 25,
+      "completion_tokens": 768,
+      "total_tokens": 793,
+      "finish_reason": "length",
+      "empty_response": false
     },
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "id": 4,
       "category": "Arabic Ability",
       "prompt": "اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.",
-      "answer": "التعلم الآلي هو فرع من فروع الذكاء الاصطناعي يُستخدم لتدريب الأنظمة على تعلم كيفية اتخاذ قرارات أو توقع نتائج من خلال تحليل بيانات.  \nيُمكن أن يتعلم النظام من خلال تكرار التجارب وتحسين أداءه مع الوقت دون أن يُبرمج بشكل مباشر.",
-      "latency_seconds": 4.421,
-      "prompt_tokens": 27,
-      "completion_tokens": 81,
-      "total_tokens": 108
+      "answer": "",
+      "latency_seconds": 115.335,
+      "prompt_tokens": 29,
+      "completion_tokens": 768,
+      "total_tokens": 797,
+      "finish_reason": "length",
+      "empty_response": true
     },
     {
-      "model": "qwen3:4b-instruct",
+      "model": "qwen3:4b",
       "id": 5,
       "category": "Arabic Technical Knowledge",
       "prompt": "ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.",
-      "answer": "الفرق بين التصنيف والانحدار في التعلم الآلي يكمن في نوع الناتج الذي يُتوقع من النموذج أن يُنتج:\n\n- **التصنيف (Classification)**:  \nهو نوع من مهام التعلم الآلي يُستخدم لتحديد إلى أي فئة أو فئة محددة ينتمي العينة المدخلة.  \nمثلاً: تحديد ما إذا كان بريد إلكتروني يحتوي على إعلان خبيث (نعم/لا)، أو ما إذا كان صورة تُظهر طعامًا (مثلاً: بيتا أو لا).  \nالناتج في التصنيف يكون **مُصنفًا** (مثلاً: \"مُرَجَّع\"، \"مُنْتَهَي\"، \"مُرَجَّع\"، \"مُنْتَهَي\")، ويُعبر عنه بقيم منفصلة أو مُحددة مسبقًا.\n\n- **الانحدار (Regression)**:  \nهو نوع من مهام التعلم الآلي يُستخدم لتنبؤ قيمة عددية مستمرة",
-      "latency_seconds": 12.542,
-      "prompt_tokens": 33,
-      "completion_tokens": 256,
-      "total_tokens": 289
+      "answer": "",
+      "latency_seconds": 106.013,
+      "prompt_tokens": 35,
+      "completion_tokens": 768,
+      "total_tokens": 803,
+      "finish_reason": "length",
+      "empty_response": true
     },
     {
       "model": "qwen2.5:3b",
       "id": 1,
       "category": "English Quality",
       "prompt": "What is machine learning? Answer in two sentences.",
-      "answer": "Machine learning is a subset of artificial intelligence that enables systems to improve their performance with experience, learning from data to make predictions or decisions without being explicitly programmed. It involves algorithms that can automatically improve from data and can be used for a variety of tasks such as classification, regression, clustering, and more.",
-      "latency_seconds": 0.825,
+      "answer": "Machine learning is a subset of artificial intelligence that enables systems to improve their performance with experience, learning from data to make predictions or decisions without being explicitly programmed.",
+      "latency_seconds": 3.722,
       "prompt_tokens": 39,
-      "completion_tokens": 61,
-      "total_tokens": 100
+      "completion_tokens": 32,
+      "total_tokens": 71,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
       "model": "qwen2.5:3b",
       "id": 2,
       "category": "Technical Knowledge",
       "prompt": "Name the four numerical features in the Iris dataset.",
-      "answer": "The Iris dataset contains four numerical features for each observation. These features are:\n\n1. **Sepal length**: The length of the sepal in centimeters.\n2. **Sepal width**: The width of the sepal in centimeters.\n3. **Petal length**: The length of the petal in centimeters.\n4. **Petal width**: The width of the petal in centimeters.\n\nThese features are used to classify Iris flowers into their three species: Iris setosa, Iris versicolor, and Iris virginica.",
-      "latency_seconds": 1.442,
+      "answer": "The Iris dataset contains four numerical features for each observation. These features are:\n\n1. **Sepal Length**: The length of the sepal in centimeters.\n2. **Sepal Width**: The width of the sepal in centimeters.\n3. **Petal Length**: The length of the petal in centimeters.\n4. **Petal Width**: The width of the petal in centimeters.\n\nThese features are used to describe the Iris flowers and are often used in machine learning tasks such as classification and regression.",
+      "latency_seconds": 12.827,
       "prompt_tokens": 39,
-      "completion_tokens": 110,
-      "total_tokens": 149
+      "completion_tokens": 107,
+      "total_tokens": 146,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
       "model": "qwen2.5:3b",
       "id": 3,
       "category": "Reasoning",
       "prompt": "What is the difference between classification and regression? Give one example of each.",
-      "answer": "Classification and regression are both types of supervised learning techniques used in machine learning, but they differ in the type of output they produce and the nature of the problem they solve.\n\n### Classification\nClassification is a supervised learning technique where the output variable is a category, or a class. In other words, the output is a discrete value. The goal is to predict which class a new observation belongs to. Classification is often used when you want to categorize data into predefined classes.\n\n**Example:**\n- **Example:** Predicting whether an email is spam (spam) or not spam (not spam). Here, the output is either \"spam\" or \"not spam,\" which are two distinct categories.\n\n### Regression\nRegression, on the other hand, is a supervised learning technique where the output variable is a real value, a continuous variable. The goal is to predict a value within a continuous range. Regression is used when you want to predict a quantity or a value that can vary within a range.\n\n**Example:**\n- **Example:** Predicting the price of a house based on features such as the number of rooms, location, and square footage. The output is a continuous value, such as $200,000, $350,000",
-      "latency_seconds": 3.357,
+      "answer": "Classification and regression are both types of supervised learning techniques used in machine learning, but they are used to solve different types of problems.\n\n### Classification\nClassification is a machine learning technique used to predict discrete class labels or categories. The output is a discrete value, and the model tries to map the input data to one of the predefined categories. The categories are mutually exclusive, meaning that an input can only belong to one category.\n\n**Example:**\n- **Example of Classification:** Spam Detection. Given an email, the model predicts whether it is spam (1) or not spam (0). The output is a binary classification (0 or 1).\n\n### Regression\nRegression, on the other hand, is used to predict continuous values or outcomes. The output is a continuous value, and the model tries to map the input data to a continuous range of values. Regression models are used when the output variable is a real number, such as a price, temperature, or any other continuous quantity.\n\n**Example:**\n- **Example of Regression:** Predicting House Prices. Given the features of a house (like the number of rooms, location, etc.), the model predicts the price of the house. The output is a continuous value, such as $300,000, $500,000, etc.\n\nIn summary, classification is used for predicting discrete categories, while regression is used for predicting continuous values.",
+      "latency_seconds": 27.808,
       "prompt_tokens": 44,
-      "completion_tokens": 256,
-      "total_tokens": 300
+      "completion_tokens": 288,
+      "total_tokens": 332,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
       "model": "qwen2.5:3b",
       "id": 4,
       "category": "Arabic Ability",
       "prompt": "اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.",
-      "answer": "التعلم الآلي هو مفهوم يشمل مجموعة من التقنيات التي تمكن الأنظمة من تعلم الأفكار والأنماط من البيانات، وتحسين أدائها تدريجياً من خلال تجربتها وتجاهل الأخطاء، دون الحاجة إلى تعديلات مسبقة من قبل البشر.",
-      "latency_seconds": 0.968,
+      "answer": "التعلم الآلي هو مفهوم يشمل مجموعة من التقنيات التي تمكن الأنظمة من تعلم النماذج والأنماط من البيانات دون توجيهات مسبقة، مما يسمح لها بالتعلم والتحسين من خلال تجربتها وتجربة المستخدمين.",
+      "latency_seconds": 10.078,
       "prompt_tokens": 48,
-      "completion_tokens": 73,
-      "total_tokens": 121
+      "completion_tokens": 68,
+      "total_tokens": 116,
+      "finish_reason": "stop",
+      "empty_response": false
     },
     {
       "model": "qwen2.5:3b",
       "id": 5,
       "category": "Arabic Technical Knowledge",
       "prompt": "ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.",
-      "answer": "في التعلم الآلي، يُستخدم التصنيف والانحدار كأساليب مختلفة لحل مشاكل معينة. إليك الفرق بينهما:\n\n1. التصنيف: هو عملية تحويل البيانات إلى تصنيفات أو مجموعات. يتم استخدام التصنيف عندما نريد تقسيم مجموعة من البيانات إلى فئات أو تصنيفات. على سبيل المثال، يمكن استخدام التصنيف لتحديد ما إذا كان نص معين ينتمي إلى فئة معينة أم لا، أو ما إذا كان صورة معينة تظهر شخصًا أم لا.\n\n2. الانحدار: هو عملية تحويل البيانات إلى توقعات أو قيم. يتم استخدام الانحدار عندما نريد التنبؤ بقيمة معينة بناءً على مجموعة من العوامل أو المتغيرات. على سبيل المثال، يمكن استخدام الانحدار لتحديد سعر منزل معين بناءً على موقعه، مساحته، عمره، وغيرها من العوامل.\n\nفي الختام، التصنيف يهدف إلى تقسيم البيانات إلى فئات، بينما الانحدار يهدف إلى التنبؤ بقيمة معينة بناءً على مجموعة من",
-      "latency_seconds": 3.318,
+      "answer": "في التعلم الآلي، يشتمل التصنيف والانحدار على مفاهيم وتطبيقات مختلفة، لكنهما يرتبطان بمعالجة البيانات وتحليلها. إليك الفرق بينهما:\n\n1. التصنيف: هو عملية تحويل البيانات إلى أصناف أو فئات. يتم استخدام التصنيف عندما نريد تقسيم مجموعة من البيانات إلى فئات معينة. على سبيل المثال، يمكن استخدام التصنيف لتحديد ما إذا كان الرسالة الإلكترونية هي رسائل بريد إلكتروني مزعجة أم ليست كذلك.\n\n2. الانحدار: هو عملية تحويل البيانات إلى متغير مستقل واحد أو أكثر. يتم استخدام الانحدار عندما نريد التنبؤ بقيمة متغير مستقل واحد أو أكثر بناءً على مجموعة من المتغيرات الأخرى. على سبيل المثال، يمكن استخدام الانحدار لتحديد سعر منزل بناءً على موقعه وحجمه ونوعه ونوع العقار.\n\nفي الختام، التصنيف يهدف إلى تقسيم البيانات إلى فئات، بينما الانحدار يهدف إلى التنبؤ بقيمة متغير مستقل.",
+      "latency_seconds": 25.879,
       "prompt_tokens": 54,
-      "completion_tokens": 256,
-      "total_tokens": 310
+      "completion_tokens": 254,
+      "total_tokens": 308,
+      "finish_reason": "stop",
+      "empty_response": false
     }
   ]
 }

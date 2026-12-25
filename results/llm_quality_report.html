@@ -1,197 +1,173 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>LLM Benchmark Report</title>
-
+<title>LLM Model Comparison</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 35px;
-    background: #f5f7fa;
-    color: #172033;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-}
-
-th, td {
-    border: 1px solid #ccc;
-    padding: 16px;
-    vertical-align: top;
-}
-
-th {
-    background: #172033;
-    color: white;
-}
-
-td {
-    width: 50%;
-    white-space: pre-wrap;
-    line-height: 1.8;
-}
-
-h2 {
-    margin-top: 35px;
-}
+body {font-family:Arial,sans-serif;margin:35px;background:#f5f7fa;color:#172033}
+table {width:100%;border-collapse:collapse;background:white;margin:20px 0}
+th,td {border:1px solid #ccc;padding:14px;vertical-align:top}
+th {background:#172033;color:white}
+td {white-space:pre-wrap;line-height:1.7}
+.success {color:#15803d;font-weight:bold}
+.warning {color:#b45309;font-weight:bold}
 </style>
 </head>
-
 <body>
 <h1>LLM Model Comparison</h1>
 <p>Iris Classification AI Agent</p>
-<h2>English Quality</h2><p dir='auto'>What is machine learning? Answer in two sentences.</p><table><tr><th>qwen3:4b-instruct</th><th>qwen2.5:3b</th></tr><tr>
-        <td>
-        <div dir="auto">Machine learning is a branch of artificial intelligence that enables computers to learn from data and improve their performance on a task without being explicitly programmed. It involves algorithms that identify patterns in data and use those patterns to make predictions or decisions.</div>
-        <hr>
-        Latency: 2.744 seconds
-        <br>
-        Total tokens: 64
-        </td>
-        
-        <td>
-        <div dir="auto">Machine learning is a subset of artificial intelligence that enables systems to improve their performance with experience, learning from data to make predictions or decisions without being explicitly programmed. It involves algorithms that can automatically improve from data and can be used for a variety of tasks such as classification, regression, clustering, and more.</div>
-        <hr>
-        Latency: 0.825 seconds
-        <br>
-        Total tokens: 100
-        </td>
-        </tr></table><h2>Technical Knowledge</h2><p dir='auto'>Name the four numerical features in the Iris dataset.</p><table><tr><th>qwen3:4b-instruct</th><th>qwen2.5:3b</th></tr><tr>
-        <td>
-        <div dir="auto">The Iris dataset contains four numerical features, which are:
+<h2>Benchmark Summary</h2>
+<table>
+<tr><th>Metric</th><th>qwen3:4b</th><th>qwen2.5:3b</th></tr><tr><td>Questions</td><td>5</td><td>5</td></tr><tr><td>Successful responses</td><td>3</td><td>5</td></tr><tr><td>Empty responses</td><td>2</td><td>0</td></tr><tr><td>Success rate (%)</td><td>60.0</td><td>100.0</td></tr><tr><td>Average latency (seconds)</td><td>107.653</td><td>16.063</td></tr><tr><td>Median latency (seconds)</td><td>106.013</td><td>12.827</td></tr><tr><td>Average tokens</td><td>654.6</td><td>194.6</td></tr></table>
+<h2>Detailed Results</h2>
+<p>PASS indicates a non-empty response, not independently verified factual correctness.</p>
+<h3>English Quality</h3><p dir='auto'>What is machine learning? Answer in two sentences.</p><table>
+<tr><th>Model</th><th>Answer</th><th>Latency</th>
+<th>Tokens</th><th>Status</th></tr>
+<tr>
+<td>qwen3:4b</td>
+<td><div dir="auto">Machine learning is a subset of artificial intelligence that enables systems to automatically learn patterns and make decisions from data without being explicitly programmed. It improves its performance and accuracy through experience by analyzing large datasets and identifying underlying structures.</div></td>
+<td>21.702 seconds</td>
+<td>267</td>
+<td class="success">PASS</td>
+</tr>
+<tr>
+<td>qwen2.5:3b</td>
+<td><div dir="auto">Machine learning is a subset of artificial intelligence that enables systems to improve their performance with experience, learning from data to make predictions or decisions without being explicitly programmed.</div></td>
+<td>3.722 seconds</td>
+<td>71</td>
+<td class="success">PASS</td>
+</tr></table><h3>Technical Knowledge</h3><p dir='auto'>Name the four numerical features in the Iris dataset.</p><table>
+<tr><th>Model</th><th>Answer</th><th>Latency</th>
+<th>Tokens</th><th>Status</th></tr>
+<tr>
+<td>qwen3:4b</td>
+<td><div dir="auto">The **Iris dataset** (a classic dataset in machine learning) contains **four numerical features** that describe the physical characteristics of iris flowers. These features are:
 
-1. Sepal Length (in centimeters)  
-2. Sepal Width (in centimeters)  
-3. Petal Length (in centimeters)  
-4. Petal Width (in centimeters)
+1. **Sepal Length** (in cm)
+2. **Sepal Width** (in cm)
+3. **Petal Length** (in cm)
+4. **Petal Width** (in cm)
 
-These measurements are taken from iris flowers and are used to classify the species of the iris based on these features.</div>
-        <hr>
-        Latency: 4.501 seconds
-        <br>
-        Total tokens: 95
-        </td>
-        
-        <td>
-        <div dir="auto">The Iris dataset contains four numerical features for each observation. These features are:
+### Key Details:
+- **Units**: All measurements are in **centimeters (cm)**.
+- **Target Variable**: The dataset also includes a **categorical target variable** (species: *Setosa*, *Versicolor*, *Virginica*), but this is **not numerical**.
+- **Why these four?** These features were measured from 150 iris specimens (50 per species) and are used to classify the species using algorithms like k-NN, SVM, or decision trees.
 
-1. **Sepal length**: The length of the sepal in centimeters.
-2. **Sepal width**: The width of the sepal in centimeters.
-3. **Petal length**: The length of the petal in centimeters.
-4. **Petal width**: The width of the petal in centimeters.
+This dataset is widely used for introductory machine learning tasks due to its simplicity and small size. If you&#x27;re working with it, remember to exclude the species column when focusing *only* on numerical features! 🌸</div></td>
+<td>87.409 seconds</td>
+<td>613</td>
+<td class="success">PASS</td>
+</tr>
+<tr>
+<td>qwen2.5:3b</td>
+<td><div dir="auto">The Iris dataset contains four numerical features for each observation. These features are:
 
-These features are used to classify Iris flowers into their three species: Iris setosa, Iris versicolor, and Iris virginica.</div>
-        <hr>
-        Latency: 1.442 seconds
-        <br>
-        Total tokens: 149
-        </td>
-        </tr></table><h2>Reasoning</h2><p dir='auto'>What is the difference between classification and regression? Give one example of each.</p><table><tr><th>qwen3:4b-instruct</th><th>qwen2.5:3b</th></tr><tr>
-        <td>
-        <div dir="auto">The difference between **classification** and **regression** lies in the type of output or prediction they aim to make:
+1. **Sepal Length**: The length of the sepal in centimeters.
+2. **Sepal Width**: The width of the sepal in centimeters.
+3. **Petal Length**: The length of the petal in centimeters.
+4. **Petal Width**: The width of the petal in centimeters.
 
----
+These features are used to describe the Iris flowers and are often used in machine learning tasks such as classification and regression.</div></td>
+<td>12.827 seconds</td>
+<td>146</td>
+<td class="success">PASS</td>
+</tr></table><h3>Reasoning</h3><p dir='auto'>What is the difference between classification and regression? Give one example of each.</p><table>
+<tr><th>Model</th><th>Answer</th><th>Latency</th>
+<th>Tokens</th><th>Status</th></tr>
+<tr>
+<td>qwen3:4b</td>
+<td><div dir="auto">The difference between **classification** and **regression** lies in the **type of output** they predict in supervised machine learning:
 
-### 🔹 Classification  
-- **Purpose**: To predict **categorical** labels or classes.  
-- **Output**: A discrete category or class (e.g., &quot;yes&quot; or &quot;no&quot;, &quot;cat&quot; or &quot;dog&quot;, &quot;spam&quot; or &quot;not spam&quot;).  
-- **Example**:  
-  **Email spam detection**  
-  A model classifies an email as either **&quot;spam&quot;** or **&quot;not spam&quot;**.  
-  → Output: One of two categories.
+| **Feature**         | **Classification**                                      | **Regression**                                          |
+|----------------------|----------------------------------------------------------|----------------------------------------------------------|
+| **Output Type**      | Discrete categories (labels)                             | Continuous numerical values                              |
+| **Goal**             | Predict *which class* an input belongs to                 | Predict *a numerical value* for an input                  |
+| **Example Output**   | &quot;Spam&quot; or &quot;Not spam&quot;, &quot;Yes&quot;/&quot;No&quot;, &quot;Red&quot;/&quot;Blue&quot;           | $500,000, 25.5°C, 120 kg |
+| **Key Distinction**  | **Categorical** (e.g., classes, groups)                   | **Numerical** (e.g., measurements, quantities)            |
 
----
+### One Example of Each:
+1. **Classification**:
+   **Problem**: Email spam detection.
+   **Output**: Binary labels (`Spam` or `Not Spam`).
+   *Why it&#x27;s classification*: The model predicts a **discrete category** (spam vs. non-spam).
 
-### 🔹 Regression  
-- **Purpose**: To predict **continuous numerical values**.  
-- **Output**: A real number (e.g., price, temperature, sales volume).  
-- **Example**:  
-  **House price prediction**  
-  A model predicts the **price of a house** based on features like size, location, number of bedrooms, etc.  
-  → Output: A specific number (e.g., $500,000).
+2. **Regression**:
+   **Problem**: Predicting house prices.
+   **Output**: A continuous numerical value (e.g., `$550,000`).
+   *Why it&#x27;s regression*: The model predicts a **real-number price** (not categories).
 
----
-
-### Summary Table:
-
-| Feature           | Classification                     | Regression                          |
-|------------------|-----------------------------------|------------------------------------|
-| Output Type      | Categorical (labels)</div>
-        <hr>
-        Latency: 14.552 seconds
-        <br>
-        Total tokens: 279
-        </td>
-        
-        <td>
-        <div dir="auto">Classification and regression are both types of supervised learning techniques used in machine learning, but they differ in the type of output they produce and the nature of the problem they solve.
+### Why This Matters:
+- **Classification** uses algorithms like **SVM**, **Decision Trees**, or **Neural Networks** (with softmax activation).
+- **Regression</div></td>
+<td>207.806 seconds</td>
+<td>793</td>
+<td class="success">PASS</td>
+</tr>
+<tr>
+<td>qwen2.5:3b</td>
+<td><div dir="auto">Classification and regression are both types of supervised learning techniques used in machine learning, but they are used to solve different types of problems.
 
 ### Classification
-Classification is a supervised learning technique where the output variable is a category, or a class. In other words, the output is a discrete value. The goal is to predict which class a new observation belongs to. Classification is often used when you want to categorize data into predefined classes.
+Classification is a machine learning technique used to predict discrete class labels or categories. The output is a discrete value, and the model tries to map the input data to one of the predefined categories. The categories are mutually exclusive, meaning that an input can only belong to one category.
 
 **Example:**
-- **Example:** Predicting whether an email is spam (spam) or not spam (not spam). Here, the output is either &quot;spam&quot; or &quot;not spam,&quot; which are two distinct categories.
+- **Example of Classification:** Spam Detection. Given an email, the model predicts whether it is spam (1) or not spam (0). The output is a binary classification (0 or 1).
 
 ### Regression
-Regression, on the other hand, is a supervised learning technique where the output variable is a real value, a continuous variable. The goal is to predict a value within a continuous range. Regression is used when you want to predict a quantity or a value that can vary within a range.
+Regression, on the other hand, is used to predict continuous values or outcomes. The output is a continuous value, and the model tries to map the input data to a continuous range of values. Regression models are used when the output variable is a real number, such as a price, temperature, or any other continuous quantity.
 
 **Example:**
-- **Example:** Predicting the price of a house based on features such as the number of rooms, location, and square footage. The output is a continuous value, such as $200,000, $350,000</div>
-        <hr>
-        Latency: 3.357 seconds
-        <br>
-        Total tokens: 300
-        </td>
-        </tr></table><h2>Arabic Ability</h2><p dir='auto'>اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.</p><table><tr><th>qwen3:4b-instruct</th><th>qwen2.5:3b</th></tr><tr>
-        <td>
-        <div dir="auto">التعلم الآلي هو فرع من فروع الذكاء الاصطناعي يُستخدم لتدريب الأنظمة على تعلم كيفية اتخاذ قرارات أو توقع نتائج من خلال تحليل بيانات.  
-يُمكن أن يتعلم النظام من خلال تكرار التجارب وتحسين أداءه مع الوقت دون أن يُبرمج بشكل مباشر.</div>
-        <hr>
-        Latency: 4.421 seconds
-        <br>
-        Total tokens: 108
-        </td>
-        
-        <td>
-        <div dir="auto">التعلم الآلي هو مفهوم يشمل مجموعة من التقنيات التي تمكن الأنظمة من تعلم الأفكار والأنماط من البيانات، وتحسين أدائها تدريجياً من خلال تجربتها وتجاهل الأخطاء، دون الحاجة إلى تعديلات مسبقة من قبل البشر.</div>
-        <hr>
-        Latency: 0.968 seconds
-        <br>
-        Total tokens: 121
-        </td>
-        </tr></table><h2>Arabic Technical Knowledge</h2><p dir='auto'>ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.</p><table><tr><th>qwen3:4b-instruct</th><th>qwen2.5:3b</th></tr><tr>
-        <td>
-        <div dir="auto">الفرق بين التصنيف والانحدار في التعلم الآلي يكمن في نوع الناتج الذي يُتوقع من النموذج أن يُنتج:
+- **Example of Regression:** Predicting House Prices. Given the features of a house (like the number of rooms, location, etc.), the model predicts the price of the house. The output is a continuous value, such as $300,000, $500,000, etc.
 
-- **التصنيف (Classification)**:  
-هو نوع من مهام التعلم الآلي يُستخدم لتحديد إلى أي فئة أو فئة محددة ينتمي العينة المدخلة.  
-مثلاً: تحديد ما إذا كان بريد إلكتروني يحتوي على إعلان خبيث (نعم/لا)، أو ما إذا كان صورة تُظهر طعامًا (مثلاً: بيتا أو لا).  
-الناتج في التصنيف يكون **مُصنفًا** (مثلاً: &quot;مُرَجَّع&quot;، &quot;مُنْتَهَي&quot;، &quot;مُرَجَّع&quot;، &quot;مُنْتَهَي&quot;)، ويُعبر عنه بقيم منفصلة أو مُحددة مسبقًا.
+In summary, classification is used for predicting discrete categories, while regression is used for predicting continuous values.</div></td>
+<td>27.808 seconds</td>
+<td>332</td>
+<td class="success">PASS</td>
+</tr></table><h3>Arabic Ability</h3><p dir='auto'>اشرح مفهوم التعلم الآلي باللغة العربية في جملتين.</p><table>
+<tr><th>Model</th><th>Answer</th><th>Latency</th>
+<th>Tokens</th><th>Status</th></tr>
+<tr>
+<td>qwen3:4b</td>
+<td><span class="warning">Empty response</span></td>
+<td>115.335 seconds</td>
+<td>797</td>
+<td class="warning">FAIL</td>
+</tr>
+<tr>
+<td>qwen2.5:3b</td>
+<td><div dir="auto">التعلم الآلي هو مفهوم يشمل مجموعة من التقنيات التي تمكن الأنظمة من تعلم النماذج والأنماط من البيانات دون توجيهات مسبقة، مما يسمح لها بالتعلم والتحسين من خلال تجربتها وتجربة المستخدمين.</div></td>
+<td>10.078 seconds</td>
+<td>116</td>
+<td class="success">PASS</td>
+</tr></table><h3>Arabic Technical Knowledge</h3><p dir='auto'>ما الفرق بين التصنيف والانحدار في التعلم الآلي؟ أجب باللغة العربية.</p><table>
+<tr><th>Model</th><th>Answer</th><th>Latency</th>
+<th>Tokens</th><th>Status</th></tr>
+<tr>
+<td>qwen3:4b</td>
+<td><span class="warning">Empty response</span></td>
+<td>106.013 seconds</td>
+<td>803</td>
+<td class="warning">FAIL</td>
+</tr>
+<tr>
+<td>qwen2.5:3b</td>
+<td><div dir="auto">في التعلم الآلي، يشتمل التصنيف والانحدار على مفاهيم وتطبيقات مختلفة، لكنهما يرتبطان بمعالجة البيانات وتحليلها. إليك الفرق بينهما:
 
-- **الانحدار (Regression)**:  
-هو نوع من مهام التعلم الآلي يُستخدم لتنبؤ قيمة عددية مستمرة</div>
-        <hr>
-        Latency: 12.542 seconds
-        <br>
-        Total tokens: 289
-        </td>
-        
-        <td>
-        <div dir="auto">في التعلم الآلي، يُستخدم التصنيف والانحدار كأساليب مختلفة لحل مشاكل معينة. إليك الفرق بينهما:
+1. التصنيف: هو عملية تحويل البيانات إلى أصناف أو فئات. يتم استخدام التصنيف عندما نريد تقسيم مجموعة من البيانات إلى فئات معينة. على سبيل المثال، يمكن استخدام التصنيف لتحديد ما إذا كان الرسالة الإلكترونية هي رسائل بريد إلكتروني مزعجة أم ليست كذلك.
 
-1. التصنيف: هو عملية تحويل البيانات إلى تصنيفات أو مجموعات. يتم استخدام التصنيف عندما نريد تقسيم مجموعة من البيانات إلى فئات أو تصنيفات. على سبيل المثال، يمكن استخدام التصنيف لتحديد ما إذا كان نص معين ينتمي إلى فئة معينة أم لا، أو ما إذا كان صورة معينة تظهر شخصًا أم لا.
+2. الانحدار: هو عملية تحويل البيانات إلى متغير مستقل واحد أو أكثر. يتم استخدام الانحدار عندما نريد التنبؤ بقيمة متغير مستقل واحد أو أكثر بناءً على مجموعة من المتغيرات الأخرى. على سبيل المثال، يمكن استخدام الانحدار لتحديد سعر منزل بناءً على موقعه وحجمه ونوعه ونوع العقار.
 
-2. الانحدار: هو عملية تحويل البيانات إلى توقعات أو قيم. يتم استخدام الانحدار عندما نريد التنبؤ بقيمة معينة بناءً على مجموعة من العوامل أو المتغيرات. على سبيل المثال، يمكن استخدام الانحدار لتحديد سعر منزل معين بناءً على موقعه، مساحته، عمره، وغيرها من العوامل.
-
-في الختام، التصنيف يهدف إلى تقسيم البيانات إلى فئات، بينما الانحدار يهدف إلى التنبؤ بقيمة معينة بناءً على مجموعة من</div>
-        <hr>
-        Latency: 3.318 seconds
-        <br>
-        Total tokens: 310
-        </td>
-        </tr></table></body></html>
+في الختام، التصنيف يهدف إلى تقسيم البيانات إلى فئات، بينما الانحدار يهدف إلى التنبؤ بقيمة متغير مستقل.</div></td>
+<td>25.879 seconds</td>
+<td>308</td>
+<td class="success">PASS</td>
+</tr></table>
+<h2>Conclusion</h2>
+<p>Qwen2.5 3B achieved a 100% non-empty response rate,
+while Qwen3 4B achieved 60% in this five-question benchmark.</p>
+<p>Qwen2.5 3B is selected as the primary deployment model.
+Response success does not independently establish factual accuracy.
+Results are specific to the tested hardware and configuration.</p>
+</body>
+</html>

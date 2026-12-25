@@ -1,10 +1,10 @@
 {
-  "requests": 46,
-  "prompt_tokens": 16573,
-  "completion_tokens": 2029,
-  "total_tokens": 18602,
-  "average_tokens_per_request": 404.39,
-  "average_latency_seconds": 3.782,
+  "requests": 13,
+  "prompt_tokens": 447,
+  "completion_tokens": 4446,
+  "total_tokens": 4893,
+  "average_tokens_per_request": 376.38,
+  "average_latency_seconds": 33.126,
   "estimated_external_api_cost_usd": 0.0,
   "estimated_cost_per_request_usd": 0.0,
   "pricing_note": "Zero pricing means local inference, not zero hardware cost."
