@@ -1,4 +1,5 @@
-﻿name: CI
+
+name: CI
 
 on:
   push:
@@ -12,14 +13,12 @@ permissions:
 
 jobs:
   test:
-    name: Run tests
+    name: Run Tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
@@ -31,15 +30,31 @@ jobs:
       - name: Run tests
         run: pytest -q
 
-  security:
-    name: Dependency security scan
+  evaluation:
+    name: Evaluation Gate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run evaluation gate tests
+        run: pytest tests/test_evaluation_gate.py -v
+
+  security:
+    name: Dependency Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
@@ -53,15 +68,13 @@ jobs:
           pip-audit -r requirements-dev.txt --ignore-vuln CVE-2026-137940
 
   build:
-    name: Build and push Docker image
-    needs: [test, security]
+    name: Build and Push Docker Image
+    needs: [test, evaluation, security]
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v3
 
       - name: Log in to GitHub Container Registry
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
