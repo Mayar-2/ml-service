@@ -27,8 +27,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
-      - name: Run tests
+      -       - name: Run tests
         run: pytest -q
+
+      - name: Run evaluation gate tests
+        run: pytest -q tests/test_evaluation_gate.py
 
   evaluation:
     name: Evaluation Gate
