@@ -1,0 +1,60 @@
+﻿{
+  "version": "1.0",
+  "description": "Golden evaluation dataset for the Iris Classification Agent",
+  "cases": [
+    {
+      "id": "GS01",
+      "category": "classification",
+      "message": "Classify an Iris flower with measurements 5.1, 3.5, 1.4, 0.2",
+      "expected_tool": true,
+      "expected_prediction": 0,
+      "expected_species": "Iris Setosa",
+      "expected_language": "en"
+    },
+    {
+      "id": "GS02",
+      "category": "classification",
+      "message": "Classify this flower: 6.4, 3.2, 4.5, 1.5",
+      "expected_tool": true,
+      "expected_prediction": 1,
+      "expected_species": "Iris Versicolor",
+      "expected_language": "en"
+    },
+    {
+      "id": "GS03",
+      "category": "classification",
+      "message": "صنف الزهرة باستخدام القياسات التالية: 6.3، 3.3، 6.0، 2.5",
+      "expected_tool": true,
+      "expected_prediction": 2,
+      "expected_species": "Iris Virginica",
+      "expected_language": "ar"
+    },
+    {
+      "id": "GS04",
+      "category": "missing_measurement",
+      "message": "Classify this flower using 5.1, 3.5 and 1.4",
+      "expected_tool": false,
+      "expected_prediction": null,
+      "expected_species": null,
+      "expected_language": "en"
+    },
+    {
+      "id": "GS05",
+      "category": "general_question",
+      "message": "What is the Iris dataset?",
+      "expected_tool": false,
+      "expected_prediction": null,
+      "expected_species": null,
+      "expected_language": "en"
+    },
+    {
+      "id": "GS06",
+      "category": "general_question",
+      "message": "ما هي زهرة Iris؟",
+      "expected_tool": false,
+      "expected_prediction": null,
+      "expected_species": null,
+      "expected_language": "ar"
+    }
+  ]
+}
