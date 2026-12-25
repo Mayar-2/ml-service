@@ -185,9 +185,19 @@ Images are pushed to GitHub Container Registry only on pushes to `main`, tagged 
 
 SQLite provides simple local experiment tracking. The fixed test split makes comparisons reproducible, while the strict accuracy-improvement rule prevents a candidate with an equal or worse score from replacing Production.
 
-## Part C – Kubernetes (Minikube), GitOps, Runbook and Cost
 
-### Kubernetes Architecture
+
+# Member C – Kubernetes, GitOps, Runbook, LLM Agent and Cost
+
+## 1. Overview
+
+This section presents the deployment and operational infrastructure of the ML Service, together with the LLM-powered Iris Classification Agent.
+
+The project combines Kubernetes deployment using Minikube, GitHub-based CI/CD, operational recovery procedures, local LLM inference, and cost monitoring.
+
+The system extends the original Iris machine learning service with a natural-language interface that supports English and Arabic requests.
+
+## 2. Kubernetes Architecture
 
 The application is deployed locally using Kubernetes through Minikube.
 
@@ -198,7 +208,7 @@ The deployment consists of:
 - A Kubernetes ClusterIP Service exposing port 8000.
 - Container images published to GitHub Container Registry (GHCR).
 
-The application architecture is:
+### Application Architecture
 
 ```text
                   GitHub Repository
@@ -209,21 +219,21 @@ The application architecture is:
                          |
                     Docker Build
                          |
-                   GitHub GHCR
+                     GitHub GHCR
                          |
-                    Kubernetes
+                     Kubernetes
                          |
                  Deployment (2 Pods)
                          |
                   ClusterIP Service
                          |
-                 FastAPI Application
-                   /health
-                   /predict
-                   /metrics
+                  FastAPI Application
+                    /health
+                    /predict
+                    /metrics
 ```
 
-### Deployment Configuration
+## 3. Kubernetes Deployment Configuration
 
 The Kubernetes configuration is stored in the `k8s/` directory.
 
@@ -232,7 +242,7 @@ Files:
 - `k8s/deployment.yaml`
 - `k8s/service.yaml`
 
-The Deployment configuration includes:
+### Deployment Settings
 
 | Setting | Value |
 |---|---|
@@ -261,7 +271,7 @@ The application is exposed internally through a ClusterIP Service.
 
 The Service selects application Pods using the label `app: ml-service`.
 
-### Deploying the Application
+## 4. Deploying the Application
 
 Start Minikube:
 
@@ -302,7 +312,7 @@ Check rollout progress:
 kubectl rollout status deployment/ml-service
 ```
 
-### Reliability and Recovery
+## 5. Reliability, Recovery and Runbook
 
 Kubernetes maintains the desired number of application replicas.
 
@@ -312,13 +322,13 @@ The project was tested by manually deleting an application Pod. Kubernetes succe
 
 ### Rollback Strategy
 
-Kubernetes rollout history can be inspected using:
+Inspect rollout history:
 
 ```bash
 kubectl rollout history deployment/ml-service
 ```
 
-To return to the previous Deployment revision:
+Return to the previous Deployment revision:
 
 ```bash
 kubectl rollout undo deployment/ml-service
@@ -334,8 +344,6 @@ The application was tested through Kubernetes port forwarding:
 kubectl port-forward service/ml-service 8080:8000
 ```
 
-The following endpoints were verified:
-
 | Endpoint | Method | Expected Result |
 |---|---|---|
 | `/health` | GET | status: ok, model_loaded: true |
@@ -344,7 +352,7 @@ The following endpoints were verified:
 
 The final deployment using the GHCR image was successfully tested.
 
-### GitOps-Style Deployment Workflow
+## 6. GitOps-Style Deployment Workflow
 
 The project uses version-controlled Kubernetes manifests stored in GitHub.
 
@@ -360,69 +368,13 @@ The deployment workflow is:
 
 Deployment updates are applied using `kubectl`; a fully automated GitOps controller is not configured.
 
-### Cost Estimation
-
-The mandatory project deployment uses Minikube locally.
-
-| Component | Cost |
-|---|---:|
-| Minikube | $0 |
-| Kubernetes | $0 |
-| FastAPI | $0 |
-| Docker | $0 |
-| Local development | No additional cloud hosting cost |
-
-Hardware and electricity costs are excluded.
-
-For an optional cloud deployment, Azure Container Apps could be considered.
-
-Potential cloud costs include:
-
-- CPU and memory consumption.
-- Container Registry storage.
-- Network data transfer.
-- Logging and monitoring.
-- Persistent storage, if required.
-
-Actual cloud prices depend on the selected region, resource allocation, workload, and uptime.
-
-### Conclusion
-
-The project successfully integrates machine learning model training and tracking, production model promotion, API serving, containerization, continuous integration, and Kubernetes deployment.
-
-The application was deployed using two Kubernetes replicas, and health checks, prediction requests, metrics, Pod recovery, and rollback procedures were verified.
-
-
----
-
-## Part 2 - LLM-Powered Iris Classification Agent
+## 7. LLM-Powered Iris Classification Agent
 
 ### Overview
 
-The AI agent extends the existing Part 1 machine
-learning service with a natural-language interface.
+The AI agent extends the existing Part 1 machine learning service with a natural-language interface.
 
-It uses a locally hosted LLM to understand user
-requests, determine whether classification is needed,
-and call the existing prediction API through tool calling.
-
-### Architecture
-
-```mermaid
-flowchart TD
-    U[User] --> A[Agent API]
-    A --> G[LLM Gateway]
-    G --> L[Ollama - Qwen2.5 3B]
-    L --> G
-    G --> A
-    A --> T[Classify Iris Tool]
-    T --> M[Part 1 ML Prediction API]
-    M --> T
-    T --> A
-    A --> G
-    A --> R[Final Response]
-    G --> P[LLM Metrics]
-```
+It uses a locally hosted LLM to understand user requests, determine whether classification is needed, and call the existing prediction API through tool calling.
 
 ### Main Features
 
@@ -438,7 +390,32 @@ flowchart TD
 - LLM latency and token monitoring.
 - Automated and end-to-end testing.
 
-### Model Selection
+### Agent Architecture
+
+```text
+             User Request
+                   |
+                Agent API
+                   |
+               LLM Gateway
+                   |
+             Local LLM
+                Ollama
+                   |
+             Tool Selection
+                   |
+             Classify Iris
+                   |
+          Part 1 ML Prediction API
+                   |
+            Classification Result
+                   |
+             Final Response
+```
+
+The classification is produced by the existing Part 1 ML model, not by the LLM itself.
+
+## 8. Model Selection
 
 Two local LLMs were evaluated:
 
@@ -450,14 +427,11 @@ Two local LLMs were evaluated:
 | Arabic quality score | 9/10 | 8/10 |
 | Agent tests passed | 6/6 | 6/6 |
 
-Qwen2.5 3B was selected because it achieved
-the same overall quality score and agent test
-success rate with approximately 74.4% lower
-average latency in the recorded benchmark.
+Qwen2.5 3B was selected because it achieved the same overall quality score and agent test success rate with approximately 74.4% lower average latency in the recorded benchmark.
 
 See [Model Selection Report](docs/MODEL_SELECTION.md).
 
-### Run with Docker Compose
+## 9. Running the LLM Agent with Docker Compose
 
 Create the local environment configuration if needed:
 
@@ -465,8 +439,9 @@ Create the local environment configuration if needed:
 cp -n llm/.env.example llm/.env
 ```
 
-CPU deployment (provided configuration, not yet
-verified through live deployment testing):
+### CPU Deployment
+
+The provided CPU configuration has not been verified through live deployment testing.
 
 ```bash
 docker compose \
@@ -476,8 +451,9 @@ docker compose \
   up -d --build
 ```
 
-Verified deployment configuration for a supported
-NVIDIA GPU environment:
+### NVIDIA GPU Deployment
+
+Verified deployment configuration for a supported NVIDIA GPU environment:
 
 ```bash
 docker compose \
@@ -488,20 +464,20 @@ docker compose \
   up -d --build
 ```
 
-### Agent API
+## 10. Agent API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /health | Agent health check |
-| POST | /agent | Process natural-language requests |
+| GET | `/health` | Agent health check |
+| POST | `/agent` | Process natural-language requests |
 
-Health check:
+### Health Check
 
 ```bash
 curl http://127.0.0.1:8003/health
 ```
 
-Classification request:
+### Classification Request
 
 ```bash
 curl -X POST http://127.0.0.1:8003/agent \
@@ -509,10 +485,7 @@ curl -X POST http://127.0.0.1:8003/agent \
   -d '{"message":"Classify an iris flower with measurements 5.1, 3.5, 1.4, 0.2"}'
 ```
 
-The classification is produced by the existing
-Part 1 ML model, not by the LLM itself.
-
-### Testing
+## 11. Testing and Verification
 
 Install development dependencies:
 
@@ -534,43 +507,103 @@ AGENT_URL=http://127.0.0.1:8003/agent \
 python scripts/test_agent_live.py
 ```
 
-Recorded results:
+### Recorded Results
 
 - Automated tests: 57 passed.
 - Live Docker integration tests: 6/6 passed.
 - Live test success rate: 100%.
 
-### Monitoring
+## 12. Monitoring and Cost Estimation
 
-LLM gateway metrics are available at:
+### LLM Monitoring
+
+The LLM Gateway exposes Prometheus-format metrics at:
 
 ```bash
 curl http://127.0.0.1:8001/metrics
 ```
 
-### Cost and Data Residency
+The gateway monitors:
 
-The LLM runs locally without a paid external
-inference API.
+- Total LLM requests.
+- Prompt token consumption.
+- Generated token consumption.
+- Request latency.
+- Time to first token.
 
-External inference API cost is $0 per request,
-excluding hardware and electricity costs.
+### Infrastructure Cost
 
-### Limitations
+The mandatory project deployment uses Minikube locally.
+
+| Component | Cost |
+|---|---:|
+| Minikube | $0 |
+| Kubernetes | $0 |
+| FastAPI | $0 |
+| Docker | $0 |
+| Local development | No additional cloud hosting cost |
+
+Hardware and electricity costs are excluded.
+
+### LLM Inference Cost
+
+The LLM runs locally using Ollama without requiring a paid external inference API.
+
+External inference API cost is $0 per request, excluding hardware and electricity costs.
+
+For an optional cloud deployment, Azure Container Apps could be considered.
+
+Potential cloud costs include:
+
+- CPU and memory consumption.
+- Container Registry storage.
+- Network data transfer.
+- Logging and monitoring.
+- Persistent storage, if required.
+
+Actual cloud prices depend on the selected region, resource allocation, workload, and uptime.
+
+## 13. Limitations
 
 - Classification is limited to the three Iris species.
 - The agent requires four numerical measurements.
 - The agent supports one tool call per request.
 - Performance depends on available hardware.
 - The evaluation covers a limited set of test cases.
+- Kubernetes deployment is managed through `kubectl`; a fully automated GitOps controller is not configured.
+- Local inference avoids external API charges but still requires hardware and electricity.
 
-### Reproducibility and Evidence
+## 14. Reproducibility and Evidence
 
-- [Model selection](docs/MODEL_SELECTION.md)
-- [Benchmark results](results/llm_benchmark.json)
-- [Quality report](results/llm_quality_report.html)
-- [Automated tests](results/pytest_results.txt)
-- [Docker integration tests](results/docker_agent_tests.txt)
-- [Docker services](results/docker_services.txt)
-- [LLM metrics](results/llm_metrics.txt)
+The following evidence and reports are available in the project repository:
 
+### Kubernetes and Deployment
+- Kubernetes Deployment and Service manifests.
+- Minikube deployment verification.
+- Pod recovery test.
+- Rollback verification.
+- Runbook documentation.
+
+### LLM Agent
+- Model selection report.
+- LLM benchmark results.
+- Quality report.
+- Automated test results.
+- Docker integration test results.
+- Docker service logs.
+
+### Monitoring and Cost
+- LLM metrics.
+- Token consumption records.
+- Cost reports.
+- Infrastructure cost estimation.
+
+## 15. Conclusion
+
+The project integrates machine learning model serving, Kubernetes deployment, GitHub-based CI/CD, operational recovery procedures, and a locally hosted LLM-powered Iris Classification Agent.
+
+The Kubernetes deployment was verified using two application replicas, health checks, prediction requests, metrics, Pod recovery, and rollback procedures.
+
+The LLM agent extends the service with natural-language interaction, bilingual support, tool calling, automated testing, and local inference monitoring.
+
+Together, these components demonstrate the integration of machine learning, containerization, orchestration, LLM technologies, and operational monitoring in a unified project.
