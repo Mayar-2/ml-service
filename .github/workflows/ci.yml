@@ -1,5 +1,4 @@
-@'
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -85,4 +84,3 @@ jobs:
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
-'@ | Set-Content .github/workflows/ci.yml -Encoding utf8
